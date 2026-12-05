@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\AiModel;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
@@ -18,7 +19,22 @@ class AskRequest extends FormRequest
         return [
             'question' => ['required', 'string', 'max:2000'],
             'history_id' => ['nullable', 'integer', 'exists:histories,id'],
-            'model_name' => ['nullable', 'string', 'max:128', 'regex:/^[A-Za-z0-9][A-Za-z0-9._:\-\/]*$/'],
+            // tambah pengecekan model aktif
+            'model_name' => [
+                'nullable',
+                'string',
+                'max:128',
+                'regex:/^[A-Za-z0-9][A-Za-z0-9._:\-\/]*$/',
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    // Cegah pemakaian model nonaktif lewat permintaan langsung.
+                    if (
+                        $value && AiModel::exists()
+                        && !AiModel::where('name', $value)->where('is_active', true)->exists()
+                    ) {
+                        $fail('Model tidak tersedia atau sedang dinonaktifkan.');
+                    }
+                },
+            ],
             'mode' => ['nullable', 'in:qa,compliance'],
             'document_ids' => ['nullable', 'array', 'max:50'],
             'document_ids.*' => ['integer'],

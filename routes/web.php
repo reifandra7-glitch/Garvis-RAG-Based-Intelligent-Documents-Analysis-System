@@ -5,6 +5,7 @@ use App\Http\Controllers\ChatController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\ModelController;
+use App\Http\Controllers\Admin\ModelAdminController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/chat');
@@ -41,4 +42,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/history/recent', [HistoryController::class, 'recent'])->name('history.recent');
     Route::patch('/history/{history}', [HistoryController::class, 'rename'])->name('history.rename');
     Route::delete('/history/{history}', [HistoryController::class, 'destroy'])->name('history.destroy');
+
+    // Admin: kelola model LLM
+    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::redirect('/', '/admin/models')->name('index');
+        Route::get('/models', [ModelAdminController::class, 'index'])->name('models.index');
+        Route::post('/models/pull', [ModelAdminController::class, 'pull'])->name('models.pull');
+        Route::get('/models/pulls', [ModelAdminController::class, 'pulls'])->name('models.pulls');
+        Route::patch('/models/{model}', [ModelAdminController::class, 'update'])->whereNumber('model')->name('models.update');
+        Route::post('/models/{model}/toggle', [ModelAdminController::class, 'toggle'])->whereNumber('model')->name('models.toggle');
+        Route::post('/models/{model}/default', [ModelAdminController::class, 'setDefault'])->whereNumber('model')->name('models.default');
+        Route::delete('/models/{model}', [ModelAdminController::class, 'destroy'])->whereNumber('model')->name('models.destroy');
+    });
 });

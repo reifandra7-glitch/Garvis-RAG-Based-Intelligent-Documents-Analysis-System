@@ -34,6 +34,7 @@
 
         $onDocuments = request()->routeIs('documents.*');
         $onNewChat = request()->routeIs('chat.index');
+        $onAdminModels = request()->routeIs('admin.models.*');
         $onHistory = request()->routeIs('history.*')
             || request()->routeIs('chat.show');
     @endphp
@@ -98,6 +99,20 @@
                     </svg>
                     <span>Upload Dokumen</span>
                 </a>
+
+                {{-- Kelola Model (khusus admin) --}}
+                @if (auth()->user()?->isAdmin())
+                    <a href="{{ route('admin.models.index') }}" @click="sidebarOpen = false"
+                        class="nav-item {{ $onAdminModels ? 'nav-item-active' : '' }}">
+                        <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.8"
+                            viewBox="0 0 24 24">
+                            <rect x="7" y="7" width="10" height="10" rx="2" />
+                            <path stroke-linecap="round"
+                                d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" />
+                        </svg>
+                        <span>Kelola Model</span>
+                    </a>
+                @endif
 
                 {{-- Riwayat Chat --}}
                 <div class="pt-5">
