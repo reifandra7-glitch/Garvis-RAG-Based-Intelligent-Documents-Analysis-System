@@ -12,6 +12,7 @@ from config import config
 from ingest import IngestError, fetch_all_chunks, ingest_document
 from rag_engine import EngineError, InvalidRequest, RAGEngine
 from vector_store import IndexStaleError, VectorStoreManager
+from ollama_admin import OllamaAdmin
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("garvis.server")
@@ -21,6 +22,7 @@ app.json.ensure_ascii = False
 
 store = VectorStoreManager()
 engine = RAGEngine(store)
+ollama_admin = OllamaAdmin()
 
 if not config.API_KEY:
     log.warning("RAG_API_KEY kosong: endpoint tidak diproteksi. Isi sebelum dipakai di luar mesin lokal.")
@@ -119,7 +121,27 @@ def models():
         "models": engine.list_ollama_models(),
     })
 
+@app.get("/models/pulls")
+@require_key
+def model_pulls():
+    return jsonify({"success": True, "pulls": ollama_admin.list_pulls()})
 
+
+@app.post("/models/pull")
+@require_key
+def model_pull():
+    data = _json_body()
+    state = ollama_admin.start_pull(data.get("name"))
+    return jsonify({"success": True, "pull": state}), 202
+
+
+@app.post("/models/delete")
+@require_key
+def model_delete():
+    data = _json_body()
+    ollama_admin.delete_model(data.get("name"))
+    return jsonify({"success": True})
+    
 @app.post("/ingest")
 @require_key
 def ingest():

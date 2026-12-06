@@ -42,10 +42,10 @@ class RagClient
 
         $body = $response->json();
 
-        if ($response->failed() || ! is_array($body) || ($body['success'] ?? false) !== true) {
+        if ($response->failed() || !is_array($body) || ($body['success'] ?? false) !== true) {
             $message = is_array($body) ? ($body['error'] ?? null) : null;
             throw new RagException(
-                $message ?: 'RAG server mengembalikan respons tidak valid (HTTP '.$response->status().').',
+                $message ?: 'RAG server mengembalikan respons tidak valid (HTTP ' . $response->status() . ').',
                 $response->status() >= 400 ? $response->status() : 502
             );
         }
@@ -84,6 +84,21 @@ class RagClient
     public function models(): array
     {
         return $this->send('GET', '/models', timeout: 15);
+    }
+
+    public function pullModel(string $name): array
+    {
+        return $this->send('POST', '/models/pull', ['name' => $name], timeout: 15);
+    }
+
+    public function pulls(): array
+    {
+        return $this->send('GET', '/models/pulls', timeout: 10);
+    }
+
+    public function deleteModel(string $name): array
+    {
+        return $this->send('POST', '/models/delete', ['name' => $name], timeout: 60);
     }
 
     public function ingest(int $documentId): array
