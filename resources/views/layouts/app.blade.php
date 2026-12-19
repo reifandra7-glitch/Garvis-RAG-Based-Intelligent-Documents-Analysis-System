@@ -15,14 +15,21 @@
     @stack('head')
 </head>
 
-<body class="h-screen overflow-hidden bg-gradient-to-br from-[#FFFDFB] via-[#FFF9F5] to-[#FFF5ED] text-slate-800 relative selection:bg-brand-500 selection:text-white"
+<body
+    class="h-screen overflow-hidden bg-gradient-to-br from-[#FFFDFB] via-[#FFF9F5] to-[#FFF5ED] text-slate-800 relative selection:bg-brand-500 selection:text-white"
     x-data="{ sidebarOpen: false, historyOpen: true, userMenu: false }"
     @keydown.escape.window="sidebarOpen = false; userMenu = false">
 
     {{-- Ambient Cahaya Keorenan Lembut di Latar Belakang (Sama seperti halaman login) --}}
-    <div aria-hidden="true" class="pointer-events-none fixed -top-36 -left-36 h-[500px] w-[500px] rounded-full bg-brand-500/15 blur-[140px]"></div>
-    <div aria-hidden="true" class="pointer-events-none fixed -bottom-36 -right-36 h-[500px] w-[500px] rounded-full bg-orange-400/15 blur-[150px]"></div>
-    <div aria-hidden="true" class="pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-amber-300/15 blur-[160px]"></div>
+    <div aria-hidden="true"
+        class="pointer-events-none fixed -top-36 -left-36 h-[500px] w-[500px] rounded-full bg-brand-500/15 blur-[140px]">
+    </div>
+    <div aria-hidden="true"
+        class="pointer-events-none fixed -bottom-36 -right-36 h-[500px] w-[500px] rounded-full bg-orange-400/15 blur-[150px]">
+    </div>
+    <div aria-hidden="true"
+        class="pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-amber-300/15 blur-[160px]">
+    </div>
 
     @php
         $activeHistoryId = isset($history) && $history
@@ -65,7 +72,8 @@
                             </span>
 
                             <span
-                                class="mt-1.5 block text-[10px] font-medium uppercase leading-snug tracking-wider text-slate-400">
+                                class="mt-1.5 block text-xs font-medium uppercase leading-snug tracking-wider
+                                text-slate-300">
                                 RAG Document Analysis System
                             </span>
                         </div>
@@ -107,8 +115,7 @@
                         <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.8"
                             viewBox="0 0 24 24">
                             <rect x="7" y="7" width="10" height="10" rx="2" />
-                            <path stroke-linecap="round"
-                                d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" />
+                            <path stroke-linecap="round" d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" />
                         </svg>
                         <span>Kelola Model</span>
                     </a>
@@ -138,13 +145,13 @@
                         @forelse ($sidebarHistories as $item)
                                             <a href="{{ route('chat.show', $item) }}" title="{{ $item->title }}"
                                                 @click="sidebarOpen = false" class="block truncate rounded-lg px-4 py-2 text-[13px] transition
-                                                                                                                                        {{ $activeHistoryId === $item->id
+                                                                                                                                                            {{ $activeHistoryId === $item->id
                             ? 'bg-indigo-500/15 font-medium text-indigo-200'
                             : 'text-slate-400 hover:bg-white/5 hover:text-slate-200' }}">
                                                 {{ \Illuminate\Support\Str::limit($item->title, 24) }}
                                             </a>
                         @empty
-                            <p class="px-4 py-2 text-xs text-slate-500">
+                            <p class="px-4 py-2 text-xs text-slate-400">
                                 Belum ada percakapan.
                             </p>
                         @endforelse
@@ -160,10 +167,10 @@
             </nav>
 
             {{-- Footer sidebar --}}
-            <div class="border-t border-white/10 px-6 py-5 text-[11px] text-slate-500">
-                © {{ date('Y') }} Garvis
-                <p class="mt-1">Intelligent Document Analysis</p>
-            </div>
+                <div class="border-t border-white/10 px-6 py-5 text-xs text-slate-400">
+                    © {{ date('Y') }} Garvis
+                    <p class="mt-1">Intelligent Document Analysis</p>
+                </div>
         </aside>
 
         {{-- KONTEN UTAMA --}}

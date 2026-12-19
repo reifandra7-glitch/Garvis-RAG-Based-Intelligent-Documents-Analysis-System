@@ -33,7 +33,7 @@
     <div class="shrink-0 px-6 pt-7 sm:px-10">
         <div class="flex items-start justify-between gap-4">
             <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Documents</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600">Documents</p>
                 <h1 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">Upload &amp; Manage</h1>
             </div>
 
@@ -90,7 +90,7 @@
                         Tarik dan lepas dokumen di sini, atau
                         <span class="text-indigo-600 underline underline-offset-2">pilih file</span>
                     </p>
-                    <p class="mt-1 text-sm text-slate-400">Dukung file tunggal atau batch dokumen untuk dianalisis</p>
+                    <p class="mt-1 text-sm text-slate-600">Dukung file tunggal atau batch dokumen untuk dianalisis</p>
                 </div>
 
                 {{-- Error validasi sisi klien --}}
@@ -107,19 +107,19 @@
                     <div class="flex items-center justify-between border-b border-slate-100 px-4 py-2.5 text-xs">
                         <span class="font-medium text-slate-600" x-text="queue.length + ' file siap diunggah'"></span>
                         <button type="button" @click="clearQueue()" :disabled="view === 'uploading'"
-                                class="font-medium text-slate-400 hover:text-rose-600 disabled:opacity-40">Kosongkan</button>
+                                class="font-medium text-slate-600 hover:text-rose-600 disabled:opacity-40">Kosongkan</button>
                     </div>
                     <ul class="max-h-56 divide-y divide-slate-100 overflow-y-auto thin-scroll">
                         <template x-for="item in queue" :key="item.id">
                             <li class="flex items-center gap-3 px-4 py-2.5">
-                                <span class="flex h-8 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[10px] font-semibold text-slate-500"
+                                <span class="flex h-8 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs font-semibold text-slate-600"
                                       x-text="item.ext.toUpperCase()"></span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block truncate text-sm text-slate-800" x-text="item.name"></span>
-                                    <span class="block text-[11px] text-slate-400" x-text="formatBytes(item.size)"></span>
+                                    <span class="block text-xs text-slate-600" x-text="formatBytes(item.size)"></span>
                                 </span>
                                 <button type="button" @click="removeFromQueue(item.id)" :disabled="view === 'uploading'"
-                                        class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-rose-600 disabled:opacity-40"
+                                        class="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-rose-600 disabled:opacity-40"
                                         aria-label="Hapus dari antrean">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/>
@@ -137,7 +137,7 @@
                            class="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
                     <span>
                         <span class="font-medium text-slate-700">Tandai sebagai dokumen panduan acuan</span>
-                        <span class="block text-slate-400">Dipakai pada mode Analisis Kesesuaian sebagai pembanding dokumen lain.</span>
+                        <span class="block text-slate-600">Dipakai pada mode Analisis Kesesuaian sebagai pembanding dokumen lain.</span>
                     </span>
                 </label>
 
@@ -218,14 +218,14 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6"/>
                     </svg>
                 </button>
-                <p class="min-w-0 flex-1 truncate text-sm" :class="queue.length ? 'text-slate-800' : 'text-slate-400'" x-text="barText"></p>
+                <p class="min-w-0 flex-1 truncate text-sm" :class="queue.length ? 'text-slate-800' : 'text-slate-500'" x-text="barText"></p>
                 <button type="button" @click="submit()" :disabled="!canSubmit"
                         class="shrink-0 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300">
                     <span x-show="view !== 'uploading'">Kirim</span>
                     <span x-show="view === 'uploading'" x-cloak>Mengirim…</span>
                 </button>
             </div>
-            <p class="mt-2 px-1 text-[11px] text-slate-400" x-text="hint"></p>
+            <p class="mt-2 px-1 text-xs text-slate-600" x-text="hint"></p>
         </div>
     </div>
 
@@ -251,7 +251,7 @@
         <div x-show="docs.length > 0">
             <div class="mb-3 flex items-center justify-between">
                 <p class="text-sm text-slate-500"><span x-text="total"></span> dokumen</p>
-                <p class="hidden text-[11px] text-slate-400 sm:block">
+                <p class="hidden text-xs text-slate-600 sm:block">
                     Dokumen panduan acuan dipakai pada mode Analisis Kesesuaian di halaman chat.
                 </p>
             </div>
@@ -261,12 +261,12 @@
                     <li class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
 
-                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[11px] font-semibold text-indigo-600"
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-xs font-semibold text-indigo-600"
                                   x-text="d.extension"></span>
 
                             <div class="min-w-0 flex-1 basis-56">
                                 <p class="truncate text-sm font-medium text-slate-900" :title="d.name" x-text="d.name"></p>
-                                <p class="mt-0.5 text-xs text-slate-400">
+                                <p class="mt-0.5 text-xs text-slate-600">
                                     <span x-text="d.size"></span>
                                     <template x-if="d.page_count > 0"><span x-text="' · ' + d.page_count + ' halaman'"></span></template>
                                     <template x-if="d.chunk_count > 0"><span x-text="' · ' + d.chunk_count + ' potongan teks'"></span></template>
@@ -300,7 +300,7 @@
                                 <button type="button" x-show="d.status === 'failed'" @click="retry(d)" :disabled="!!d._busy"
                                         class="rounded-lg px-2.5 py-1.5 text-xs font-medium text-indigo-600 transition hover:bg-indigo-50 disabled:opacity-50">Coba lagi</button>
                                 <button type="button" @click="askDelete(d)" :disabled="!!d._busy"
-                                        class="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
+                                        class="rounded-lg p-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
                                         aria-label="Hapus dokumen">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>
@@ -319,7 +319,7 @@
             <div x-show="lastPage > 1" class="mt-5 flex items-center justify-between text-sm">
                 <a x-show="prevUrl" :href="prevUrl" class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-slate-600 hover:bg-slate-50">← Sebelumnya</a>
                 <span x-show="!prevUrl"></span>
-                <span class="text-xs text-slate-400" x-text="'Halaman ' + currentPage + ' dari ' + lastPage"></span>
+                <span class="text-xs text-slate-600" x-text="'Halaman ' + currentPage + ' dari ' + lastPage"></span>
                 <a x-show="nextUrl" :href="nextUrl" class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-slate-600 hover:bg-slate-50">Berikutnya →</a>
                 <span x-show="!nextUrl"></span>
             </div>

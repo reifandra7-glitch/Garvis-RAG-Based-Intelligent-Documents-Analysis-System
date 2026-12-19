@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="h-full overflow-y-auto rounded-2xl bg-white p-5 shadow-sm sm:p-7"
-        x-data="modelAdmin({ pullUrl: @js(route('admin.models.pull')), pullsUrl: @js(route('admin.models.pulls')) })"
+        x-data="modelAdmin({ pullUrl: @js(route('admin.models.pull')), pullsUrl: @js(route('admin.models.pulls')), cancelUrl: @js(route('admin.models.pull.cancel')) })"
         x-init="init()">
         <div class="mb-5">
             <h1 class="text-lg font-semibold text-slate-900">Kelola Model LLM</h1>
@@ -20,6 +20,8 @@
 
         <div x-show="error" x-cloak x-text="error"
             class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"></div>
+        <div x-show="notice" x-cloak x-text="notice"
+            class="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700"></div>
 
         {{-- Tambah model --}}
         <div class="mb-6 rounded-xl border border-slate-200 p-4">
@@ -41,8 +43,15 @@
                 <div class="mt-3 text-sm">
                     <div class="flex items-center justify-between gap-3">
                         <span class="font-mono text-xs" x-text="p.name"></span>
-                        <span class="text-xs text-slate-500"
-                            x-text="p.status === 'error' ? 'Gagal' : (p.percent + '% - ' + p.message)"></span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slate-600"
+                                x-text="p.status === 'error' ? 'Gagal' : (p.status === 'cancelled' ? 'Dibatalkan' : (p.percent + '% - ' + p.message))"></span>
+                            <button type="button" x-show="p.status === 'downloading'" @click="cancelPull(p.name)"
+                                :disabled="cancelling === p.name"
+                                class="rounded-lg border border-red-200 px-2.5 py-1 text-xs font-medium text-red-700 transition hover:bg-red-50 disabled:opacity-50">
+                                <span x-text="cancelling === p.name ? 'Membatalkan…' : 'Batalkan'"></span>
+                            </button>
+                        </div>
                     </div>
                     <div x-show="p.status === 'downloading'" class="mt-1 h-2 overflow-hidden rounded-full bg-slate-200">
                         <div class="h-full rounded-full bg-indigo-600 transition-all" :style="'width:' + p.percent + '%'">
@@ -130,7 +139,9 @@
             return {
                 newName: '',
                 busy: false,
+                cancelling: null,
                 error: '',
+                notice: '',
                 pulls: [],
                 timer: null,
                 csrf: document.querySelector('meta[name="csrf-token"]').content,
@@ -172,6 +183,7 @@
                     if (!name || this.busy) return;
                     this.busy = true;
                     this.error = '';
+                    this.notice = '';
                     try {
                         const data = await this.api(cfg.pullUrl, 'POST', { name });
                         this.newName = '';
@@ -181,6 +193,22 @@
                         this.error = e.message;
                     } finally {
                         this.busy = false;
+                    }
+                },
+
+                async cancelPull(name) {
+                    if (!name || this.cancelling) return;
+                    this.cancelling = name;
+                    this.error = '';
+                    try {
+                        await this.api(cfg.cancelUrl, 'POST', { name });
+                        clearTimeout(this.timer);
+                        this.pulls = this.pulls.filter(p => p.name !== name);
+                        this.notice = 'Unduhan model "' + name + '" dibatalkan.';
+                    } catch (e) {
+                        this.error = e.message;
+                    } finally {
+                        this.cancelling = null;
                     }
                 },
 
@@ -198,7 +226,7 @@
                         const wasDownloading = this.pulls.some(p => p.status === 'downloading');
                         const downloading = list.some(p => p.status === 'downloading');
 
-                        this.pulls = list.filter(p => p.status !== 'done');
+                        this.pulls = list.filter(p => p.status !== 'done' && p.status !== 'cancelled');
 
                         if (wasDownloading && !downloading && list.some(p => p.status === 'done')) {
                             location.reload();

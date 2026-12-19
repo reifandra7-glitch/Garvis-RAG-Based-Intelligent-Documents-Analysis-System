@@ -48,6 +48,7 @@ Route::middleware('auth')->group(function () {
         Route::redirect('/', '/admin/models')->name('index');
         Route::get('/models', [ModelAdminController::class, 'index'])->name('models.index');
         Route::post('/models/pull', [ModelAdminController::class, 'pull'])->name('models.pull');
+        Route::post('/models/pull/cancel', [ModelAdminController::class, 'cancelPull'])->name('models.pull.cancel');
         Route::get('/models/pulls', [ModelAdminController::class, 'pulls'])->name('models.pulls');
         Route::patch('/models/{model}', [ModelAdminController::class, 'update'])->whereNumber('model')->name('models.update');
         Route::post('/models/{model}/toggle', [ModelAdminController::class, 'toggle'])->whereNumber('model')->name('models.toggle');

@@ -18,23 +18,23 @@
     --color-brand-300: #ffbc5c;
     --color-brand-400: #ff9a35;
     --color-brand-500: #ff7a1f;
-    --color-brand-600: #e0600d;
-    --color-brand-700: #b84a0b;
-    --color-brand-800: #8f3f12;
-    --color-brand-900: #6e3012;
+    --color-brand-600: #b84a0b; /* WCAG AA 5.22:1 dg putih & di atas latar putih */
+    --color-brand-700: #8f3f12; /* WCAG AAA 7.81:1 dg putih */
+    --color-brand-800: #75310d;
+    --color-brand-900: #5c2509;
     --color-brand-950: #3d1a09;
 
-    /* Sinkronkan indigo ke palet oranye Garvis di seluruh aplikasi */
+    /* Sinkronkan indigo ke palet oranye Garvis (lulus kontras WCAG AA) */
     --color-indigo-50: #fff6ec;
     --color-indigo-100: #ffe9d0;
-    --color-indigo-200: #ffd0a0;
-    --color-indigo-300: #ffbc5c;
-    --color-indigo-400: #ff9a35;
-    --color-indigo-500: #ff7a1f;
-    --color-indigo-600: #ff7a1f;
-    --color-indigo-700: #e0600d;
-    --color-indigo-800: #b84a0b;
-    --color-indigo-900: #6e3012;
+    --color-indigo-200: #ffd0a0;  /* Kontras tinggi di sidebar gelap (#0b1220) */
+    --color-indigo-300: #ffbc5c;  /* Kontras tinggi di sidebar gelap (#0b1220) */
+    --color-indigo-400: #d95d0a;  /* >=3:1 untuk ikon/border UI di latar terang */
+    --color-indigo-500: #c24e0a;  /* Border & aksen fokus */
+    --color-indigo-600: #b84a0b;  /* 5.22:1 dg teks putih & di atas latar putih */
+    --color-indigo-700: #8f3f12;  /* 7.81:1 hover state dg teks putih */
+    --color-indigo-800: #75310d;
+    --color-indigo-900: #5c2509;
     --color-indigo-950: #3d1a09;
 }
 
@@ -44,33 +44,52 @@
     }
 
     html {
+        font-size: 16px;
         -webkit-font-smoothing: antialiased;
     }
 
     body {
-        @apply bg-slate-100 text-slate-800 font-sans;
+        @apply bg-slate-100 text-slate-800 font-sans leading-relaxed;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-600);
+        outline-offset: 2px;
     }
 }
 
 @layer components {
     .field-input {
-        @apply block w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20;
+        @apply block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-500 transition focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600/25;
     }
 
     .field-label {
-        @apply mb-1.5 block text-xs font-medium text-slate-600;
+        @apply mb-1.5 block text-xs font-semibold text-slate-700;
     }
 
     .btn-primary {
-        @apply inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-brand-500 via-orange-500 to-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-md shadow-brand-500/25 transition hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-60;
+        @apply inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-brand-500 via-orange-500 to-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-md shadow-brand-500/25 transition hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-brand-600/40 disabled:cursor-not-allowed disabled:opacity-60;
     }
 
     .nav-item {
-        @apply flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white;
+        @apply flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white;
     }
 
     .nav-item-active {
         @apply bg-gradient-to-r from-brand-500 via-orange-500 to-amber-500 text-slate-950 font-bold shadow-lg shadow-brand-500/25 hover:brightness-105;
+    }
+
+    .md {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .md pre {
+        overflow-x: auto;
+    }
+
+    .md code {
+        overflow-wrap: anywhere;
     }
 }
 
@@ -82,8 +101,8 @@
     --color-indigo-300: var(--color-brand-300);
     --color-indigo-400: var(--color-brand-400);
     --color-indigo-500: var(--color-brand-500);
-    --color-indigo-600: var(--color-brand-500);
-    --color-indigo-700: var(--color-brand-400);
+    --color-indigo-600: var(--color-brand-600);
+    --color-indigo-700: var(--color-brand-700);
 }
 
 .auth-theme .btn-primary {

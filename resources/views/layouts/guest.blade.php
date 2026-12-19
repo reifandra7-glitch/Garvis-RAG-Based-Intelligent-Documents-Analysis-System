@@ -244,7 +244,7 @@
                             <label for="login-username" class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Pengguna</label>
                             <div class="relative">
                                 <input id="login-username" name="username" type="text" value="{{ old('username') }}" autocomplete="username"
-                                    autofocus required class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('username') !border-rose-400 @enderror"
+                                    autofocus required class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('username') !border-rose-400 @enderror"
                                     placeholder="Masukkan nama pengguna">
                             </div>
                             @error('username')
@@ -263,7 +263,7 @@
                             <input id="login-password" name="password" :type="loginShow ? 'text' : 'password'" autocomplete="current-password"
                                 required @keydown="loginCaps = $event.getModifierState && $event.getModifierState('CapsLock')"
                                 @keyup="loginCaps = $event.getModifierState && $event.getModifierState('CapsLock')" @blur="loginCaps = false"
-                                class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('password') !border-rose-400 @enderror"
+                                class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('password') !border-rose-400 @enderror"
                                 placeholder="••••••••">
                             <p x-show="loginCaps" x-cloak x-transition class="mt-1.5 text-xs text-amber-400 font-medium">
                                 ⚠ Caps Lock sedang aktif
@@ -332,7 +332,7 @@
                         <div>
                             <label for="reg-name" class="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap</label>
                             <input id="reg-name" name="name" type="text" value="{{ old('name') }}" autocomplete="name"
-                                required class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('name') !border-rose-400 @enderror"
+                                required class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2 text-sm text-white placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('name') !border-rose-400 @enderror"
                                 placeholder="Nama lengkap Anda">
                             @error('name')
                                 <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
@@ -343,7 +343,7 @@
                         <div>
                             <label for="reg-email" class="block text-xs font-semibold text-slate-300 mb-1">Email</label>
                             <input id="reg-email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required
-                                class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('email') !border-rose-400 @enderror"
+                                class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2 text-sm text-white placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('email') !border-rose-400 @enderror"
                                 placeholder="nama@email.com">
                             @error('email')
                                 <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
@@ -354,10 +354,10 @@
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <label for="reg-username" class="block text-xs font-semibold text-slate-300">Nama Pengguna</label>
-                                <span x-show="usernameOk" x-cloak class="text-[10px] font-semibold text-emerald-400">✓ Valid</span>
+                                <span x-show="usernameOk" x-cloak class="text-xs font-semibold text-emerald-400">✓ Valid</span>
                             </div>
                             <input id="reg-username" name="username" type="text" x-model="regUsername" autocomplete="username" required
-                                class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('username') !border-rose-400 @enderror"
+                                class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2 text-sm text-white placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('username') !border-rose-400 @enderror"
                                 placeholder="contoh: budi.santoso">
                             @error('username')
                                 <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
@@ -376,7 +376,7 @@
                                 autocomplete="new-password" required
                                 @keydown="regCaps = $event.getModifierState && $event.getModifierState('CapsLock')"
                                 @keyup="regCaps = $event.getModifierState && $event.getModifierState('CapsLock')" @blur="regCaps = false"
-                                class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('password') !border-rose-400 @enderror"
+                                class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2 text-sm text-white placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 @error('password') !border-rose-400 @enderror"
                                 placeholder="Minimal 8 karakter">
 
                             <div class="mt-1.5" x-show="regPassword.length" x-cloak x-transition>
@@ -386,7 +386,7 @@
                                             :class="n <= score ? bars[score] : 'bg-slate-800'"></span>
                                     </template>
                                 </div>
-                                <p class="mt-1 text-[10px] text-slate-400">
+                                <p class="mt-1 text-xs text-slate-400">
                                     Tingkat Keamanan: <span class="font-semibold text-slate-200" x-text="scoreLabel"></span>
                                 </p>
                             </div>
@@ -400,11 +400,11 @@
                         <div>
                             <div class="flex items-center justify-between mb-1">
                                 <label for="reg-password_confirmation" class="block text-xs font-semibold text-slate-300">Konfirmasi Kata Sandi</label>
-                                <span x-show="match" x-cloak class="text-[10px] font-semibold text-emerald-400">✓ Cocok</span>
+                                <span x-show="match" x-cloak class="text-xs font-semibold text-emerald-400">✓ Cocok</span>
                             </div>
                             <input id="reg-password_confirmation" name="password_confirmation" x-model="confirm"
                                 :type="regShow ? 'text' : 'password'" autocomplete="new-password" required
-                                class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2 text-sm text-white placeholder:text-slate-500 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                                class="w-full rounded-xl border border-slate-700/80 bg-[#121B2F] px-3.5 py-2 text-sm text-white placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
                                 placeholder="Ulangi kata sandi">
                             <p x-show="confirm.length && !match" x-cloak x-transition class="mt-1 text-xs text-rose-400">
                                 Kata sandi belum sama.

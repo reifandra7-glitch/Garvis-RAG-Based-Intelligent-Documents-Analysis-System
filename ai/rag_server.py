@@ -135,6 +135,14 @@ def model_pull():
     return jsonify({"success": True, "pull": state}), 202
 
 
+@app.post("/models/pull/cancel")
+@require_key
+def model_pull_cancel():
+    data = _json_body()
+    state = ollama_admin.cancel_pull(data.get("name"))
+    return jsonify({"success": True, "pull": state})
+
+
 @app.post("/models/delete")
 @require_key
 def model_delete():

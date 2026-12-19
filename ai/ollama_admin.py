@@ -56,6 +56,7 @@ class OllamaAdmin:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._pulls: dict[str, dict] = {}
+        self._cancel_events: dict[str, threading.Event] = {}
 
     # ------------------------------------------------------------------ unduh
     def start_pull(self, name) -> dict:
@@ -67,20 +68,33 @@ class OllamaAdmin:
         except requests.RequestException as exc:
             raise OllamaUnavailable(f"Ollama tidak dapat dihubungi di {config.OLLAMA_URL}.") from exc
 
+        cancel_event = threading.Event()
         with self._lock:
             if any(p["status"] == "downloading" for p in self._pulls.values()):
-                raise EngineError("Masih ada unduhan model yang berjalan. Tunggu sampai selesai.", 409)
+                raise EngineError("Masih ada unduhan model yang berjalan. Tunggu atau batalkan terlebih dahulu.", 409)
             state = {
                 "name": name, "status": "downloading", "message": "Menghubungi Ollama...",
                 "completed": 0, "total": 0, "percent": 0, "error": None, "updated_at": time.time(),
             }
             self._pulls[name] = state
+            self._cancel_events[name] = cancel_event
 
         snapshot = dict(state)  # salin SEBELUM thread berjalan agar status awal konsisten
-        threading.Thread(target=self._run_pull, args=(name, state), daemon=True).start()
+        threading.Thread(target=self._run_pull, args=(name, state, cancel_event), daemon=True).start()
         return snapshot
 
-    def _run_pull(self, name: str, state: dict) -> None:
+    def cancel_pull(self, name) -> dict:
+        name = _clean_name(name)
+        with self._lock:
+            state = self._pulls.get(name)
+            ev = self._cancel_events.get(name)
+            if not state or state["status"] != "downloading" or not ev:
+                raise InvalidRequest(f"Tidak ada unduhan aktif untuk model '{name}'.")
+            ev.set()
+            state.update(status="cancelled", message="Dibatalkan", error=None, updated_at=time.time())
+            return dict(state)
+
+    def _run_pull(self, name: str, state: dict, cancel_event: threading.Event) -> None:
         layers: dict[str, list[int]] = {}
         succeeded = False
         try:
@@ -94,6 +108,8 @@ class OllamaAdmin:
                     raise RuntimeError(_error_text(resp))
 
                 for raw in resp.iter_lines():
+                    if cancel_event.is_set():
+                        return
                     if not raw:
                         continue
                     data = json.loads(raw)
@@ -108,6 +124,8 @@ class OllamaAdmin:
 
                     sum_total = sum(v[0] for v in layers.values())
                     sum_done = sum(v[1] for v in layers.values())
+                    if cancel_event.is_set():
+                        return
                     state.update(
                         message=status,
                         total=sum_total,
@@ -119,14 +137,24 @@ class OllamaAdmin:
                         succeeded = True
                         break
 
+            if cancel_event.is_set():
+                return
             if not succeeded:
                 raise RuntimeError("Unduhan terputus sebelum selesai.")
 
             state.update(status="done", message="Selesai", percent=100, updated_at=time.time())
             log.info("Model %s selesai diunduh", name)
         except Exception as exc:  # noqa: BLE001 - semua kegagalan harus tampil di halaman admin
+            if cancel_event.is_set():
+                log.info("Unduhan model %s dibatalkan", name)
+                state.update(status="cancelled", message="Dibatalkan", error=None, updated_at=time.time())
+                return
             log.warning("Unduhan model %s gagal: %s", name, exc)
             state.update(status="error", error=_friendly(exc), updated_at=time.time())
+        finally:
+            with self._lock:
+                if self._cancel_events.get(name) is cancel_event:
+                    self._cancel_events.pop(name, None)
 
     def list_pulls(self) -> list[dict]:
         now = time.time()
