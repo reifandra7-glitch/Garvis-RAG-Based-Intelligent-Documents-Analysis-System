@@ -36,7 +36,7 @@
     <div class="shrink-0 px-6 pt-7 sm:px-10">
         <div class="flex items-start justify-between gap-4">
             <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Riwayat</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600">Riwayat</p>
                 <h1 class="mt-1 text-2xl font-semibold tracking-tight text-slate-900">Riwayat Chat</h1>
             </div>
             <a href="{{ route('chat.index') }}"
@@ -66,7 +66,7 @@
 
         {{-- Pencarian --}}
         <form method="GET" action="{{ route('history.index') }}" class="relative mb-5">
-            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
                  fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/>
             </svg>
@@ -121,7 +121,7 @@
                                            @keydown.enter.prevent="saveRename(h)" @keydown.escape.prevent="cancelRename()"
                                            class="field-input py-1.5">
                                 </template>
-                                <p class="mt-0.5 text-xs text-slate-400" :title="h.date">
+                                <p class="mt-0.5 text-xs text-slate-600" :title="h.date">
                                     <span x-text="h.count + ' pertanyaan'"></span>
                                     <span x-show="h.last" x-text="' · ' + h.last"></span>
                                 </p>
@@ -142,14 +142,14 @@
                                 <a :href="h.url"
                                    class="rounded-lg px-3 py-1.5 text-xs font-medium text-indigo-600 transition hover:bg-indigo-50">Buka</a>
                                 <button type="button" @click="startRename(h)"
-                                        class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                                        class="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
                                         aria-label="Ganti nama percakapan">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="m4 20 4-1 11-11a2.1 2.1 0 0 0-3-3L5 16zM14 7l3 3"/>
                                     </svg>
                                 </button>
                                 <button type="button" @click="askDelete(h)"
-                                        class="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                                        class="rounded-lg p-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600"
                                         aria-label="Hapus percakapan">
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>
@@ -165,7 +165,7 @@
             <div x-show="lastPage > 1" class="mt-5 flex items-center justify-between text-sm">
                 <a x-show="prevUrl" :href="prevUrl" class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-slate-600 hover:bg-slate-50">← Sebelumnya</a>
                 <span x-show="!prevUrl"></span>
-                <span class="text-xs text-slate-400" x-text="'Halaman ' + currentPage + ' dari ' + lastPage"></span>
+                <span class="text-xs text-slate-600" x-text="'Halaman ' + currentPage + ' dari ' + lastPage"></span>
                 <a x-show="nextUrl" :href="nextUrl" class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-slate-600 hover:bg-slate-50">Berikutnya →</a>
                 <span x-show="!nextUrl"></span>
             </div>

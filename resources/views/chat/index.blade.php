@@ -48,12 +48,12 @@
                 <div class="relative" @click.outside="scopeOpen = false">
                     <button type="button" @click="scopeOpen = !scopeOpen; modelOpen = false"
                         class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-slate-300 hover:text-slate-900">
-                        <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.8"
+                        <svg class="h-4 w-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13H7zM14 3v5h5" />
                         </svg>
                         <span x-text="scopeLabel"></span>
-                        <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"
+                        <svg class="h-3.5 w-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
                         </svg>
@@ -61,7 +61,7 @@
 
                     <div x-show="scopeOpen" x-cloak x-transition.origin.top.right
                         class="absolute right-0 mt-2 w-80 max-w-[85vw] rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
-                        <p class="px-2 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400"
+                        <p class="px-2 pb-2 pt-1 text-xs font-semibold uppercase tracking-wide text-slate-600"
                             x-text="mode === 'compliance' ? 'Dokumen yang diperiksa' : 'Cari pada dokumen'"></p>
 
                         <template x-if="scopeDocs.length === 0">
@@ -85,13 +85,13 @@
                                                 :checked="selectedDocs.includes(doc.id)" @change="toggleDoc(doc.id)">
                                             <span class="min-w-0 flex-1 break-words" x-text="doc.name"></span>
                                             <span x-show="doc.is_guideline"
-                                                class="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">Panduan</span>
+                                                class="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800">Panduan</span>
                                         </label>
                                     </template>
                                 </div>
                                 <div
-                                    class="mt-1 flex items-center justify-between border-t border-slate-100 px-2 pt-2 text-[11px]">
-                                    <span class="text-slate-400"
+                                    class="mt-1 flex items-center justify-between border-t border-slate-100 px-2 pt-2 text-xs">
+                                    <span class="text-slate-600"
                                         x-text="selectedDocs.length === 0 ? 'Semua dokumen dipakai' : selectedDocs.length + ' dipilih'"></span>
                                     <button type="button" x-show="selectedDocs.length > 0" @click="selectedDocs = []"
                                         class="font-medium text-indigo-600 hover:text-indigo-700">Reset</button>
@@ -111,7 +111,7 @@
                             <path stroke-linecap="round" d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />
                         </svg>
                         <span x-text="modelLabel"></span>
-                        <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"
+                        <svg class="h-3.5 w-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
                         </svg>
@@ -119,7 +119,7 @@
 
                     <div x-show="modelOpen" x-cloak x-transition.origin.top.right
                         class="absolute right-0 mt-2 w-72 max-w-[85vw] rounded-xl border border-slate-200 bg-white p-2 shadow-lg">
-                        <p class="px-2 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Model AI
+                        <p class="px-2 pb-2 pt-1 text-xs font-semibold uppercase tracking-wide text-slate-600">Model AI
                             (Ollama)</p>
 
                         <p x-show="modelsLoading" class="px-2 py-2 text-xs text-slate-500">Memuat daftar model…</p>
@@ -142,7 +142,7 @@
                                     <span class="min-w-0">
                                         <span class="block truncate text-xs font-medium text-slate-800"
                                             x-text="m.display_name"></span>
-                                        <span class="block truncate text-[11px] text-slate-400"
+                                        <span class="block truncate text-xs text-slate-600"
                                             x-text="m.name + (m.size ? ' · ' + m.size : '')"></span>
                                     </span>
                                     <svg x-show="m.name === model" class="h-4 w-4 shrink-0 text-indigo-600" fill="none"
@@ -210,8 +210,8 @@
                                     class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink-900 text-sm font-semibold italic text-white">
                                     G</div>
 
-                                <div class="min-w-0 max-w-3xl">
-                                    <div class="rounded-2xl border px-5 py-4 shadow-sm sm:px-6 sm:py-5" :class="{
+                                <div class="min-w-0 flex-1 max-w-3xl">
+                                    <div class="overflow-hidden rounded-2xl border px-5 py-4 shadow-sm sm:px-6 sm:py-5" :class="{
                                                                      'border-slate-200 bg-white': msg.status === 'success',
                                                                      'border-amber-200 bg-amber-50/70': msg.status === 'not_found',
                                                                      'border-rose-200 bg-rose-50': msg.status === 'error'
@@ -229,7 +229,7 @@
                                         </div>
 
                                         {{-- Jawaban (Markdown) --}}
-                                        <div class="md" x-show="msg.status !== 'error'" x-html="render(msg.content)"></div>
+                                        <div class="md min-w-0 break-words" x-show="msg.status !== 'error'" x-html="render(msg.content)"></div>
 
                                         {{-- Error --}}
                                         <div x-show="msg.status === 'error'">
@@ -272,7 +272,7 @@
                                                     <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
                                                         <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                                                             <span
-                                                                class="rounded-md bg-indigo-50 px-1.5 py-0.5 text-[11px] font-semibold text-indigo-600"
+                                                                class="rounded-md bg-indigo-50 px-1.5 py-0.5 text-xs font-semibold text-indigo-600"
                                                                 x-text="src.label"></span>
                                                             <span x-show="src.role"
                                                                 class="rounded-md px-1.5 py-0.5 text-[11px] font-medium"
@@ -292,7 +292,7 @@
                                                         </p>
                                                         <button type="button" x-show="(src.snippet || '').length > 180"
                                                             @click="src._open = !src._open"
-                                                            class="mt-1.5 text-[11px] font-medium text-indigo-600 hover:text-indigo-700"
+                                                            class="mt-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-700"
                                                             x-text="src._open ? 'Ringkas' : 'Selengkapnya'"></button>
                                                     </div>
                                                 </template>
@@ -302,11 +302,11 @@
 
                                     {{-- Meta + aksi --}}
                                     <div x-show="msg.status !== 'error'"
-                                        class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[11px] text-slate-400">
+                                        class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-slate-600">
                                         <span x-show="msg.model" x-text="msg.model"></span>
                                         <span x-show="msg.latency_ms" x-text="formatLatency(msg.latency_ms)"></span>
                                         <button type="button" @click="copy(msg)"
-                                            class="font-medium text-slate-400 transition hover:text-indigo-600"
+                                            class="font-medium text-slate-600 transition hover:text-indigo-600"
                                             x-text="msg._copied ? 'Tersalin ✓' : 'Salin'"></button>
                                     </div>
                                 </div>
@@ -332,7 +332,7 @@
                             <span class="text-sm text-slate-600"
                                 x-text="(mode === 'compliance' ? 'Garvis sedang memeriksa kesesuaian…' : 'Garvis sedang menganalisis dokumen…') + ' ' + elapsed + ' dtk'"></span>
                         </div>
-                        <p x-show="elapsed >= 20" class="mt-2 text-xs text-slate-400">
+                        <p x-show="elapsed >= 20" class="mt-2 text-xs text-slate-600">
                             Model lokal dapat membutuhkan waktu lebih lama, terutama pada pertanyaan pertama setelah model
                             dimuat.
                         </p>
@@ -360,7 +360,7 @@
 
                 <form @submit.prevent="send()"
                     class="flex items-end gap-2 rounded-2xl border border-slate-200 bg-white p-2 pl-4 shadow-sm transition focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-500/15">
-                    <svg class="mb-3 h-5 w-5 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.6"
+                    <svg class="mb-3 h-5 w-5 shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.6"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6zM18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z" />
@@ -381,7 +381,7 @@
                     </button>
                 </form>
 
-                <p class="mt-2 text-center text-[11px] text-slate-400">
+                <p class="mt-2 text-center text-xs text-slate-600">
                     Enter untuk kirim • Shift+Enter baris baru
                     <span x-show="input.length > 1800" x-cloak class="ml-2 text-amber-600"
                         x-text="input.length + '/2000'"></span>

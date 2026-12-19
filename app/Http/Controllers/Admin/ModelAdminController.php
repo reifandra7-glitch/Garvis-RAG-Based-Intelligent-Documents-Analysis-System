@@ -58,6 +58,22 @@ class ModelAdminController extends Controller
         return response()->json(['success' => true, 'pull' => $result['pull'] ?? null]);
     }
 
+    /** Batalkan unduhan model yang sedang berjalan. */
+    public function cancelPull(Request $request, RagClient $rag): JsonResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:128', 'regex:/^[A-Za-z0-9][A-Za-z0-9._:\-\/]*$/'],
+        ]);
+
+        try {
+            $result = $rag->cancelPull($data['name']);
+        } catch (RagException $e) {
+            return $this->fail($e);
+        }
+
+        return response()->json(['success' => true, 'pull' => $result['pull'] ?? null]);
+    }
+
     /** Dipolling halaman admin untuk progres unduhan. Setelah selesai, model otomatis terdaftar. */
     public function pulls(RagClient $rag, ModelSyncService $sync): JsonResponse
     {

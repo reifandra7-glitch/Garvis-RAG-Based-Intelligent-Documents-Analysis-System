@@ -91,6 +91,11 @@ class RagClient
         return $this->send('POST', '/models/pull', ['name' => $name], timeout: 15);
     }
 
+    public function cancelPull(string $name): array
+    {
+        return $this->send('POST', '/models/pull/cancel', ['name' => $name], timeout: 10);
+    }
+
     public function pulls(): array
     {
         return $this->send('GET', '/models/pulls', timeout: 10);
